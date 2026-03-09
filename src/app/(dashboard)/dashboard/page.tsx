@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { recordsDB, getDashboardStats, MeterRecord, SUB_DIVISIONS } from '@/lib/db';
 import {
@@ -8,7 +8,7 @@ import {
 } from 'recharts';
 
 // ─── SVG Icons — no emojis, no Lucide ─────────────────────────────────────────
-const ICONS: Record<string, JSX.Element> = {
+const ICONS: Record<string, React.ReactNode> = {
     'meters-received': (
         <svg width="26" height="26" viewBox="0 0 24 24" fill="rgba(255,255,255,0.92)">
             <path d="M19 3H5c-1.1 0-2 .9-2 2v3h2V5h14v14H5v-3H3v3c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z" />
@@ -102,7 +102,7 @@ function DrillModal({ type, records, onClose }: { type: string; records: MeterRe
 
 // ─── Stat Card ─────────────────────────────────────────────────────────────────
 function StatCard({ bg, footerBg, label, value, icon, onClick }: {
-    bg: string; footerBg: string; label: string; value: number; icon: JSX.Element; onClick: () => void;
+    bg: string; footerBg: string; label: string; value: number; icon: React.ReactNode; onClick: () => void;
 }) {
     const [hovered, setHovered] = useState(false);
     return (
@@ -258,7 +258,7 @@ export default function DashboardPage() {
                                     <Pie data={PIE} cx="50%" cy="50%" outerRadius={78} dataKey="value" paddingAngle={1} startAngle={90} endAngle={-270}>
                                         {PIE.map((e, i) => <Cell key={i} fill={e.color} />)}
                                     </Pie>
-                                    <Tooltip contentStyle={TT} formatter={(v: number) => `${v}%`} />
+                                    <Tooltip contentStyle={TT} formatter={(v) => `${v}%`} />
                                 </PieChart>
                             </ResponsiveContainer>
                             <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
